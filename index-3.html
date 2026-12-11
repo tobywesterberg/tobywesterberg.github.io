@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08172e">
+  <meta name="description" content="Toby Westerberg is a BYU student exploring statistics and data science through class projects.">
+  <title>Toby Westerberg | Exploring Statistics &amp; Data</title>
+  <style>
+:root {
+  color-scheme: dark;
+  --bg: #08172e;
+  --surface: #0d2140;
+  --surface-2: #112a50;
+  --text: #f2f6ff;
+  --muted: #b2c0d8;
+  --line: #274266;
+  --blue: #4d82d9;
+  --blue-light: #9ec2ff;
+  --content: 1120px;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.7 var(--mono); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px solid var(--blue-light); outline-offset: 4px; }
+.wrap { width: min(var(--content), calc(100% - 3rem)); margin-inline: auto; }
+.topbar { position: sticky; z-index: 20; top: 0; border-bottom: 1px solid rgba(158,194,255,.2); background: rgba(8,23,46,.94); backdrop-filter: blur(14px); }
+.nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+.brand { font-size: .86rem; font-weight: 700; letter-spacing: -.04em; white-space: nowrap; }
+.brand-mark { color: var(--blue-light); }
+.nav-list { display: flex; align-items: center; gap: .35rem; list-style: none; margin: 0; padding: 0; }
+.nav-link, .projects-summary { display: block; padding: .65rem .9rem; color: var(--muted); font-size: .76rem; transition: color .18s ease, background .18s ease; }
+.nav-link:hover, .projects-summary:hover, .nav-link[aria-current="page"] { color: var(--text); }
+.projects-menu { position: relative; }
+.projects-summary { cursor: pointer; list-style: none; }
+.projects-summary::-webkit-details-marker { display: none; }
+.projects-summary::after { content: "⌄"; padding-left: .45rem; color: var(--blue-light); }
+.dropdown { position: absolute; top: calc(100% + .55rem); left: 0; width: 285px; padding: .5rem; border: 1px solid var(--line); border-radius: 12px; background: #0e2342; box-shadow: 0 18px 45px rgba(0,0,0,.4); }
+.dropdown a { display: block; padding: .72rem .8rem; border-radius: 8px; color: var(--muted); font-size: .72rem; }
+.dropdown a:hover { background: var(--surface-2); color: var(--blue-light); }
+.dropdown small { display: block; margin-top: .12rem; color: #8498b8; font-size: .63rem; }
+.projects-menu:not([open]) .dropdown { display: none; }
+.menu-toggle { display: none; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--text); padding: .55rem .7rem; font: inherit; font-size: .73rem; cursor: pointer; }
+.hero { padding: clamp(5rem, 11vw, 9rem) 0 6.2rem; position: relative; overflow: hidden; }
+.hero::after { content: ""; position: absolute; z-index: -1; width: 32rem; height: 32rem; right: -12rem; top: 1rem; border-radius: 50%; background: radial-gradient(circle, rgba(77,130,217,.2), transparent 68%); pointer-events: none; }
+.eyebrow, .section-label { color: var(--blue-light); font-size: .66rem; text-transform: uppercase; letter-spacing: .14em; }
+.eyebrow { display: flex; align-items: center; gap: .7rem; }
+.eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--blue-light); }
+h1 { max-width: 860px; margin: 1.2rem 0 1.25rem; font-size: clamp(2.5rem, 7vw, 5.4rem); line-height: 1.08; letter-spacing: -.085em; font-weight: 650; }
+h1 span { color: var(--blue-light); }
+.intro { max-width: 680px; margin: 0; color: #c2cde0; font-size: clamp(.9rem, 1.7vw, 1.04rem); line-height: 1.95; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin-top: 2rem; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: .7rem 1.05rem; border: 1px solid var(--line); border-radius: 8px; color: var(--text); font-size: .72rem; transition: transform .18s ease, border-color .18s ease, background .18s ease; }
+.button:hover { transform: translateY(-2px); border-color: #7095cf; }
+.button.primary { border-color: var(--blue); background: var(--blue); color: #07172e; font-weight: 700; }
+.button.primary:hover { background: #76a5f0; }
+.scroll-note { margin-top: 4rem; color: #8191aa; font-size: .63rem; letter-spacing: .1em; text-transform: uppercase; }
+section.content-section { padding: 5.2rem 0; border-top: 1px solid var(--line); }
+.section-head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: 2rem; }
+.section-label { margin: 0 0 .55rem; }
+h2 { margin: 0; font-size: clamp(1.65rem, 4vw, 2.45rem); line-height: 1.22; letter-spacing: -.06em; }
+.section-note { max-width: 350px; margin: 0; color: var(--muted); font-size: .7rem; }
+.project-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr); gap: 1rem; }
+.progress-card { border-style: dashed; background: linear-gradient(145deg, #0e2342, #0a1c36); }
+.project-card { min-height: 255px; display: flex; flex-direction: column; padding: 1.35rem; border: 1px solid var(--line); border-radius: 12px; background: linear-gradient(145deg, #102747, #0b1d38); transition: border-color .2s ease, transform .2s ease; }
+.project-card:hover { border-color: #7095cf; transform: translateY(-3px); }
+.card-top { display: flex; justify-content: space-between; align-items: center; color: #93a4bf; font-size: .62rem; }
+.card-index { color: var(--blue-light); }
+.project-card h3 { margin: 2rem 0 .55rem; font-size: .99rem; letter-spacing: -.04em; line-height: 1.45; }
+.project-card p { margin: 0; color: var(--muted); font-size: .69rem; line-height: 1.8; }
+.card-link { display: flex; justify-content: space-between; margin-top: auto; padding-top: 1.7rem; color: var(--blue-light); font-size: .68rem; }
+.about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 3rem; align-items: start; }
+.about-copy { max-width: 640px; color: #c2cde0; font-size: .78rem; line-height: 1.95; }
+.about-copy p { margin: 0 0 1rem; }
+.skills { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.5rem; }
+.skill { padding: .42rem .65rem; border: 1px solid var(--line); border-radius: 99px; color: #c3d2e9; font-size: .61rem; }
+.contact { padding: 4rem 0 2rem; border-top: 1px solid var(--line); }
+.contact-row { display: flex; justify-content: space-between; align-items: end; gap: 2rem; padding-bottom: 3rem; }
+.contact h2 { max-width: 510px; margin-top: .55rem; }
+.socials { display: flex; flex-wrap: wrap; gap: .65rem; }
+.socials a { padding: .65rem .8rem; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); font-size: .66rem; }
+.socials a:hover { border-color: var(--blue-light); color: var(--blue-light); }
+.copyright { display: flex; justify-content: space-between; gap: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); color: #8492a8; font-size: .6rem; }
+.copyright a { color: #b7c9e3; }
+.project-hero { padding: 4.5rem 0 3.4rem; }
+.breadcrumb { margin-bottom: 1.5rem; color: #91a5c2; font-size: .63rem; }
+.breadcrumb a:hover { color: var(--blue-light); }
+.project-hero h1 { font-size: clamp(2.25rem, 6vw, 4.4rem); max-width: 900px; }
+.project-lede { max-width: 760px; color: #c2cde0; font-size: .84rem; }
+.project-meta { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
+.meta-chip { border: 1px solid var(--line); border-radius: 99px; padding: .4rem .68rem; color: #b5c5dc; font-size: .61rem; }
+.stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2rem 0; }
+.stat-card { padding: 1.2rem; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); }
+.stat-value { color: var(--blue-light); font-size: clamp(1.5rem, 4vw, 2.3rem); font-weight: 700; letter-spacing: -.06em; line-height: 1.1; }
+.stat-title { margin-top: .7rem; color: var(--text); font-size: .69rem; }
+.stat-detail { margin-top: .35rem; color: var(--muted); font-size: .61rem; }
+.story { max-width: 780px; color: #c2cde0; font-size: .77rem; line-height: 1.95; }
+.story p { margin: 0 0 1.1rem; }
+.finding-list { display: grid; gap: 1.2rem; margin-top: 1.8rem; }
+.finding { display: grid; grid-template-columns: 180px 1fr 80px; align-items: center; gap: 1rem; color: #c2cde0; font-size: .68rem; }
+.finding-label { color: var(--text); }
+.track { height: 9px; overflow: hidden; border-radius: 99px; background: #1c3559; }
+.track span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #3b71c4, #91b9fb); }
+.finding-value { color: var(--blue-light); text-align: right; font-size: .67rem; }
+.caption { margin-top: 1rem; color: #8fa1bc; font-size: .62rem; }
+.table-wrap { overflow-x: auto; margin: 1.4rem 0; border: 1px solid var(--line); border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; min-width: 550px; font-size: .67rem; }
+th, td { padding: .8rem .9rem; border-bottom: 1px solid var(--line); text-align: left; }
+th { color: var(--blue-light); font-weight: 600; background: #0c203d; }
+td { color: #c2cde0; }
+tr:last-child td { border-bottom: 0; }
+.pill-callout { margin: 1.5rem 0; padding: 1.1rem 1.2rem; border-left: 3px solid var(--blue); border-radius: 0 9px 9px 0; background: #0d2140; color: #d0dbec; font-size: .72rem; }
+.pill-callout strong { color: var(--blue-light); }
+.notes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1.5rem; }
+.note-card { padding: 1.1rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.note-card h3 { margin: 0 0 .55rem; font-size: .73rem; color: var(--blue-light); }
+.note-card p { margin: 0; color: var(--muted); font-size: .65rem; line-height: 1.85; }
+.next-link { display: inline-flex; gap: .5rem; margin-top: 1.4rem; color: var(--blue-light); font-size: .7rem; }
+@media (hover: hover) and (min-width: 701px) { .projects-menu:hover:not([open]) .dropdown, .projects-menu:focus-within .dropdown { display: block; } }
+@media (max-width: 700px) {
+  .wrap { width: min(var(--content), calc(100% - 2rem)); }
+  .nav { min-height: 64px; flex-wrap: wrap; gap: .65rem; padding-block: .7rem; }
+  .menu-toggle { display: inline-flex; }
+  .nav-list { display: none; order: 3; width: 100%; align-items: stretch; flex-direction: column; padding: .45rem 0 .25rem; }
+  .nav-list.is-open { display: flex; }
+  .nav-list li { width: 100%; }
+  .nav-link, .projects-summary { width: 100%; padding: .72rem .75rem; }
+  .dropdown { position: static; width: 100%; margin: .2rem 0 .5rem; box-shadow: none; }
+  .hero { padding: 5rem 0 4.5rem; }
+  .scroll-note { margin-top: 3rem; }
+  section.content-section { padding: 4rem 0; }
+  .section-head { display: block; }
+  .section-note { margin-top: .85rem; }
+  .project-grid { grid-template-columns: 1fr; }
+  .project-card { min-height: 220px; }
+  .about-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+  .contact-row { display: block; }
+  .socials { margin-top: 1.5rem; }
+  .copyright { flex-direction: column; gap: .45rem; }
+  .project-hero { padding: 3.5rem 0 2.5rem; }
+  .stat-grid { grid-template-columns: 1fr; }
+  .finding { grid-template-columns: 1fr 70px; gap: .45rem .7rem; }
+  .finding-label { grid-column: 1 / -1; }
+  .notes-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+
+  </style>
+</head>
+<body id="top">
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Toby Westerberg home"><span class="brand-mark">[</span> toby westerberg <span class="brand-mark">]</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-list">Menu</button>
+      <ul class="nav-list" id="nav-list">
+        <li><a class="nav-link" href="#home" aria-current="page">Home</a></li>
+        <li>
+          <details class="projects-menu" id="projects-menu">
+            <summary class="projects-summary">Projects</summary>
+            <div class="dropdown" aria-label="Project pages">
+              <a href="projects/unit-6-trail-ratings.html">What makes a trail earn a higher rating?<small>Unit 6 · National Park trail ratings</small></a>
+            </div>
+          </details>
+        </li>
+        <li><a class="nav-link" href="#about">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="home">
+      <div class="eyebrow">BYU student · Exploring statistics &amp; data</div>
+      <h1>Curious about data.<br><span>Interested in what it reveals.</span></h1>
+      <p class="intro">Hi, I’m <strong>Toby Westerberg</strong>. I’m interested in how statistics and data can help us answer real questions. Through class projects, I’m learning to look for patterns, test ideas, and explain what the results can—and can’t—tell us.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#projects">See my current project <span aria-hidden="true">&nbsp;↘</span></a>
+        <a class="button" href="#about">A little about me</a>
+      </div>
+      <div class="scroll-note">Scroll to explore&nbsp; ↓</div>
+    </section>
+
+    <section class="content-section" id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="section-label">Coursework / 01</p><h2>Questions worth<br>looking into.</h2></div>
+          <p class="section-note">This portfolio is a work in progress. I’ll add project pages as I complete more coursework.</p>
+        </div>
+        <div class="project-grid">
+          <a class="project-card" href="projects/unit-6-trail-ratings.html">
+            <div class="card-top"><span class="card-index">01 / UNIT 6</span><span>↗</span></div>
+            <h3>What makes a trail earn a higher rating?</h3>
+            <p>I analyzed National Park trail data to explore how features like waterfalls, wildlife, and views relate to average ratings.</p>
+            <div class="card-link"><span>Read the project story</span><span>→</span></div>
+          </a>
+          <div class="project-card progress-card">
+            <div class="card-top"><span class="card-index">IN PROGRESS</span><span aria-hidden="true">✳</span></div>
+            <h3>More to come</h3>
+            <p>I’m still exploring where my interest in statistics and data science might lead. Future class projects will find a home here.</p>
+            <div class="card-link"><span>Learning one question at a time</span><span>…</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="about">
+      <div class="wrap about-grid">
+        <div><p class="section-label">About me</p><h2>Still exploring.<br>Already curious.</h2></div>
+        <div class="about-copy">
+          <p>I’m a BYU student, and I haven’t settled on a major yet. Statistics and data science are areas I’m interested in, especially the way data can help us notice patterns and think more carefully about everyday questions.</p>
+          <p>In STAT 230, I’m learning to work with data in R, fit and interpret statistical models, and communicate uncertainty. I’m using this portfolio to collect projects as I learn and to figure out what I’d like to explore next.</p>
+          <div class="skills" aria-label="Topics I am learning"><span class="skill">R coursework</span><span class="skill">Regression &amp; ANOVA</span><span class="skill">Data visualization</span><span class="skill">Model assumptions</span></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="contact" id="contact">
+      <div class="wrap">
+        <div class="contact-row">
+          <div><p class="section-label">Connect</p><h2>I’m always glad to talk about an interesting question.</h2></div>
+          <div class="socials">
+            <a href="mailto:tobywesterberg@gmail.com">tobywesterberg@gmail.com ↗</a>
+          </div>
+        </div>
+        <div class="copyright"><span>© <span id="year">2026</span> Toby Westerberg</span><a href="#home">Back to top ↑</a></div>
+      </div>
+    </footer>
+  </main>
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const navList = document.querySelector('#nav-list');
+    const projectsMenu = document.querySelector('#projects-menu');
+    menuButton.addEventListener('click', () => {
+      const open = menuButton.getAttribute('aria-expanded') !== 'true';
+      menuButton.setAttribute('aria-expanded', String(open));
+      navList.classList.toggle('is-open', open);
+    });
+    document.querySelectorAll('.nav-link').forEach(link => link.addEventListener('click', () => {
+      navList.classList.remove('is-open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      projectsMenu.open = false;
+    }));
+    document.querySelector('#year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
